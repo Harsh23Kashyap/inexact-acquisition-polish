@@ -1,0 +1,14 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_extension.py",
+ "started": "2026-12-05T16:02:45+0530",
+ "finished": "2026-12-05T16:06:03+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/runs.jsonl",
+  "results/extension/receipt.json.gz",
+  "results/extension-analysis.json"
+ ],
+ "receipts": 1,
+ "note": "Queued for the shared heavy lock from 2026-12-05T15:57:19+0530; worker ran 197.954 s per the receipt, so started is finished minus that duration. 24 of 24 runs (12 seeds x 2 arms), all values finite."
+}

@@ -1,0 +1,64 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "inexact-acquisition-prefs"
+ ],
+ "steps": [
+  {
+   "name": "choose seed 5",
+   "actions": [
+    {
+     "click": "[data-seed='5']"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "5 \\(one of 12\\)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open methods and limits",
+   "actions": [
+    {
+     "click": "details:nth-of-type(4) summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "details:nth-of-type(4) p"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "colorSchemes": [
+  "dark"
+ ],
+ "minTabStops": 5
+}

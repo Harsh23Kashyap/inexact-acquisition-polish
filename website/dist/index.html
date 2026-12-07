@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Is a random grid enough to maximize the acquisition? A study of inexact acquisition in Bayesian optimization</title>
+  <meta name="description" content="An independent study of a random-grid acquisition solver for Bayesian optimization, with one sealed extension on Hartmann6: a single L-BFGS-B polish from the best grid point.">
+  <script type="module" crossorigin src="/inexact-acquisition-polish/assets/main-BH3L6JIu.js"></script>
+  <link rel="stylesheet" crossorigin href="/inexact-acquisition-polish/assets/main-DguVy7ok.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <header class="sheet-head">
+      <div class="lede">
+        <p class="kicker">Bayesian optimization, inexact acquisition</p>
+        <h1>Is a random grid enough to maximize the acquisition function?</h1>
+        <p class="paper-answer">The paper (Kim, Liu and Chen, UAI 2025) argues that a random grid that grows with the iteration count keeps the regret guarantees of exact maximization, and its synthetic tests show the grid matching gradient solvers on some problems and trailing them on others, Hartmann6 among them.</p>
+        <h2 class="minor">Our extension: Hartmann6, 12 sealed seeds</h2>
+        <p class="finding" data-claim="C1">On Hartmann6 over 12 seeds, one L-BFGS-B polish from the best random-grid point cut mean cumulative regret from 92.67 to 36.61.</p>
+        <p class="control" data-claim="C2">The paired difference averaged 56.06 per seed, 95% t interval 49.98 to 62.14, standard deviation 9.57, and grid plus polish was lower on 12 of 12 seeds.</p>
+        <p class="first-action"><a href="#inspector">Inspect one seed and export it</a></p>
+      </div>
+      <figure class="signature" aria-labelledby="sig-cap">
+        <div id="sig-chart" class="chart-slot"></div>
+        <figcaption id="sig-cap">Saved example: cumulative regret by iteration for one sealed seed on Hartmann6. Iterations run left to right. Grey is the plain random grid; blue is the grid plus one polish. The strip beneath shows the acquisition gap at each iteration.</figcaption>
+      </figure>
+    </header>
+
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <div id="app" hidden>
+      <section id="inspector" aria-labelledby="inspector-h">
+        <h2 id="inspector-h">Our extension, Hartmann6, 12 sealed seeds: seed inspector</h2>
+        <p class="note">Pick a seed from the sealed cohort. Both solvers started from the same initial design on that seed. Move the iteration cursor to read the regret and gap at that step, then export the comparison.</p>
+        <div class="seed-row" role="group" aria-label="Seed" id="seeds"></div>
+        <div class="inspector-grid">
+          <div id="app-chart" class="chart-slot"></div>
+          <div class="readout">
+            <label for="iter">Iteration <output id="iter-out" for="iter"></output></label>
+            <input id="iter" type="range" step="1">
+            <div class="play-row">
+              <button id="play" type="button">Play trace</button>
+              <button id="pause" type="button">Pause</button>
+              <span id="playstate" aria-live="polite">paused</span>
+            </div>
+            <dl class="pair-list" id="result"></dl>
+            <button id="export" type="button" class="primary">Export this seed as JSON</button>
+            <p class="note">The export carries the data hash and claim ids. <code>website/tools/check_export.py</code> checks it against the bundled data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper, Section 5.1</h2>
+        <p>Each Bayesian optimization step maximizes an acquisition function such as UCB over the search box. Exact maximization is expensive, so practice uses gradient solvers with restarts. The paper asks what is lost if that inner step is done inexactly, proves regret bounds that tolerate a bounded maximization error, and tests a random grid of 100t points at iteration t against L-BFGS-B, Nelder-Mead and conjugate gradient on synthetic functions. Its point is that the grid is cheap and often good enough; its own figures show it trailing L-BFGS-B on Hartmann6.</p>
+      </section>
+
+      <details>
+        <summary>Our reproduction, 10 development seeds</summary>
+        <p data-claim="C5">On a 10-seed development slice the paper's ordering held: the grid beat L-BFGS-B on Branin (28.5 against 104.3) and lost on Hartmann6 (94.7 against 63.5), with 4 of 4 means within a factor of 2 of the figure.</p>
+        <p data-claim="C6">On 10 seeds the Branin ordering is not resolved: the paired 95% interval runs from -166.1 to 14.5.</p>
+        <p>This was a separate implementation; the authors' script carries no license and was not run. Paper values were read by eye from figure images.</p>
+      </details>
+
+      <details>
+        <summary>Our extension, Hartmann6, 12 sealed seeds</summary>
+        <p>The plain grid leaves an error in the inner maximization. We asked how much of the grid's Hartmann6 regret comes from that error, by adding one L-BFGS-B run started from the best grid point at each iteration, with everything else fixed.</p>
+        <p data-claim="C3">The sealed target was a mean difference of at least 15 with the interval above 0 and at least 9 of 12 seeds; both held, so the label is supported.</p>
+        <p data-claim="C4">The mean per-iteration acquisition gap was 0.489 for the grid and 0.013 for grid plus polish, a paired difference of 0.476 with 95% interval 0.454 to 0.498.</p>
+        <p data-claim="C9">Grid plus polish used 2.50 times the inner-solver seconds of the plain grid on one laptop.</p>
+        <p data-claim="C10">Grid plus polish finished below the development-slice L-BFGS-B mean of 63.5 on 12 of 12 cohort seeds; the seeds differ, so this is descriptive.</p>
+      </details>
+
+      <details>
+        <summary>What the application does</summary>
+        <p>The seed inspector reads the saved per-iteration regrets and acquisition gaps of the sealed cohort, draws both solvers for the chosen seed, and exports that seed's comparison with the data hash and claim ids. It runs no optimizer in the browser.</p>
+      </details>
+
+      <details>
+        <summary>Methods and limits</summary>
+        <p>One problem, one budget (the released script's setting rather than the text's), one UCB schedule, scikit-learn Gaussian process defaults, and fewer seeds than the paper. The extension explains a gap the paper already shows on Hartmann6; it does not test the problems where the paper finds the grid sufficient.</p>
+        <p data-claim="C11">Not run: the other problems, Nelder-Mead and CG, GP-TS, the n = 10d setting, 20 seeds, and L-BFGS-B on the cohort seeds.</p>
+      </details>
+
+      <details>
+        <summary>Evidence</summary>
+        <p data-claim="C7">A separate validator passed 13 of 13 checks and rejected 7 of 7 planted corruptions.</p>
+        <p data-claim="C8">A clean rerun reproduced 24 of 24 runs, with every regret and gap within 1e-6 relative.</p>
+        <p>The page data is projected only from validated results, and a projection check compares every field back to them.</p>
+      </details>
+
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Kim, Liu, Chen. Bayesian Optimization with Inexact Acquisition: Is Random Grid Search Sufficient? UAI 2025. <a href="https://arxiv.org/abs/2506.11831">arXiv 2506.11831</a>.</li>
+          <li>The authors' code (github.com/hwkim12/INEXACT_UCB_GRID) has no license; nothing from it is copied here.</li>
+          <li>Design review used Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Bayesian Optimization with Inexact Acquisition: Is Random Grid Search Sufficient?"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/inexact-acquisition-polish">Source and supplied research evidence</a></p></body>
+</html>

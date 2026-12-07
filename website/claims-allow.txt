@@ -1,0 +1,6 @@
+# structural tokens: paper section, venue year, arXiv id, grid size 100t, CC BY license version
+5.1
+2025
+2506.11831
+100
+4.0

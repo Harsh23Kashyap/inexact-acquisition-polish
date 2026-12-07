@@ -1,0 +1,9 @@
+{
+ "slug": "inexact-acquisition-polish",
+ "institution": "University of Chicago",
+ "area": "Bayesian optimization: inexact acquisition maximization with random grids",
+ "accent": "#0070c0",
+ "type_pairing": "Avenir Next headings and labels / Iowan Old Style text / Menlo figures",
+ "archetype": "probe-sheet split: question and finding beside a per-seed regret trace, then one seed inspector",
+ "signature": "per-seed cumulative regret traces for grid and grid plus polish over 90 iterations, with an acquisition-gap strip beneath"
+}

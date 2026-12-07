@@ -1,0 +1,177 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/runs.jsonl": "a05334259e5a70cb178cf81931a71db6aeee8590edae704827454ea5bc584d60",
+  "results/extension/receipt.json.gz": "3cea7e69062fab266b0ec7bfb9af59c120bc1e3543fc16530195d6314018c50e",
+  "results/freeze.json": "16d8cd4135a94d62c86a93f4383beb0732f668af06da5d505a2b1e84bd110144",
+  "results/extension-analysis.json": "ba4dbb79fdbe79db6ce8a6abd36b9cf7b4e653d9c6703254c0e97b35491ccd0e"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count 24",
+   "ok": true,
+   "detail": "24 rows"
+  },
+  {
+   "name": "membership: seeds 0 to 11 x 2 arms, no duplicates",
+   "ok": true,
+   "detail": "24 distinct keys"
+  },
+  {
+   "name": "order matches protocol job order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "problem, n_init, n_iter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "90 regrets and 90 gaps per run",
+   "ok": true,
+   "detail": "bad: []"
+  },
+  {
+   "name": "all values finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "regret in [0, 3.32237]",
+   "ok": true,
+   "detail": "out of range: []"
+  },
+  {
+   "name": "acquisition gap floored at 0",
+   "ok": true,
+   "detail": "negative: []"
+  },
+  {
+   "name": "cum_regret equals sum of 90 instantaneous regrets",
+   "ok": true,
+   "detail": "mismatch: []"
+  },
+  {
+   "name": "rows match receipt stdout (seed, arm, cum_regret to 3 dp, in order)",
+   "ok": true,
+   "detail": "24 receipt lines"
+  },
+  {
+   "name": "primary endpoint computable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt exit 0, not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sealed files unchanged (freeze.json sha256)",
+   "ok": true,
+   "detail": "changed: []"
+  },
+  {
+   "name": "receipt input hashes equal sealed hashes",
+   "ok": true,
+   "detail": "{\"src/bo.py\": \"56f8aba6763b9fceacc4a2a5ced4edf33e9eb17a7d9b21ee55e98661e3389791\", \"scripts/run_extension.py\": \"596fa86c81b106566568c117d330e6c0511fb8713cda3aab9c128e91c0c762a2\"}"
+  },
+  {
+   "name": "reported analysis equals recomputation (1e-9 relative)",
+   "ok": true,
+   "detail": "results/extension-analysis.json"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap rows 0 and 1",
+   "rejected": true,
+   "failed_checks": [
+    "order matches protocol job order",
+    "rows match receipt stdout (seed, arm, cum_regret to 3 dp, in order)"
+   ]
+  },
+  {
+   "name": "score change: cum_regret +1 on one run",
+   "rejected": true,
+   "failed_checks": [
+    "cum_regret equals sum of 90 instantaneous regrets",
+    "rows match receipt stdout (seed, arm, cum_regret to 3 dp, in order)"
+   ]
+  },
+  {
+   "name": "score change: one instantaneous regret +0.5",
+   "rejected": true,
+   "failed_checks": [
+    "cum_regret equals sum of 90 instantaneous regrets"
+   ]
+  },
+  {
+   "name": "membership change: seed 11 relabelled 12",
+   "rejected": true,
+   "failed_checks": [
+    "membership: seeds 0 to 11 x 2 arms, no duplicates",
+    "order matches protocol job order",
+    "rows match receipt stdout (seed, arm, cum_regret to 3 dp, in order)",
+    "primary endpoint computable"
+   ]
+  },
+  {
+   "name": "membership change: drop seed 11",
+   "rejected": true,
+   "failed_checks": [
+    "row count 24",
+    "membership: seeds 0 to 11 x 2 arms, no duplicates",
+    "order matches protocol job order",
+    "rows match receipt stdout (seed, arm, cum_regret to 3 dp, in order)",
+    "primary endpoint computable"
+   ]
+  },
+  {
+   "name": "membership change: duplicate a run",
+   "rejected": true,
+   "failed_checks": [
+    "row count 24",
+    "membership: seeds 0 to 11 x 2 arms, no duplicates",
+    "order matches protocol job order",
+    "rows match receipt stdout (seed, arm, cum_regret to 3 dp, in order)"
+   ]
+  },
+  {
+   "name": "label flip: swap arm labels on seed 1 (order kept)",
+   "rejected": true,
+   "failed_checks": [
+    "rows match receipt stdout (seed, arm, cum_regret to 3 dp, in order)"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 56.062284713297146,
+  "sd_diff": 9.568466458392539,
+  "ci95": [
+   49.98277117141857,
+   62.14179825517572
+  ],
+  "n": 12,
+  "mean_cum_regret": {
+   "grid": 92.6731904370191,
+   "grid_polish": 36.61090572372196
+  },
+  "seeds_favouring_grid_polish": 12,
+  "mean_acq_gap": {
+   "grid": 0.4893113244541735,
+   "grid_polish": 0.013035072916655953
+  },
+  "gap_diff": {
+   "mean": 0.47627625153751757,
+   "sd": 0.034411873317070595,
+   "ci95": [
+    0.45441199034767515,
+    0.49814051272736
+   ]
+  },
+  "label": "supported"
+ }
+}

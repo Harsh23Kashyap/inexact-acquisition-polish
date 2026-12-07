@@ -1,0 +1,49 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from uv.lock sha256 66ee8492...), no rebuild; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty path so no existing __pycache__ is read; new output directory; same machine",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./results/.no-pycache ./environment/.venv/bin/python -B ./scripts/run_extension.py results/rerun-clean"
+ ],
+ "compared": [
+  "runs.jsonl[seed, solver]/cum_regret (24 runs)",
+  "runs.jsonl[seed, solver]/regrets[0..89]",
+  "runs.jsonl[seed, solver]/acq_gap[0..89]",
+  "membership (seed, solver)",
+  "validator-recomputed label and primary endpoint"
+ ],
+ "excluded_fields": [
+  "solve_seconds",
+  "receipt seconds and timestamps"
+ ],
+ "tolerances": {
+  "cum_regret": "1e-6 relative (PROTOCOL.md Rerun tolerance)",
+  "regrets": "1e-6 relative",
+  "acq_gap": "1e-6 relative",
+  "label": "exact"
+ },
+ "original_dir": "results/extension",
+ "rerun_dir": "results/rerun-clean",
+ "runs_compared": 24,
+ "summary": {
+  "original": {
+   "passed": true,
+   "label": "supported",
+   "primary_endpoint": 56.062284713297146,
+   "ci95": [
+    49.98277117141857,
+    62.14179825517572
+   ]
+  },
+  "rerun": {
+   "passed": true,
+   "label": "supported",
+   "primary_endpoint": 56.062284713297146,
+   "ci95": [
+    49.98277117141857,
+    62.14179825517572
+   ]
+  }
+ },
+ "matched": true,
+ "differences": []
+}

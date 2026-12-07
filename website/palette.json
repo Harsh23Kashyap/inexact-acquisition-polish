@@ -1,0 +1,112 @@
+{
+ "pairs": [
+  {
+   "name": "light text on bg",
+   "fg": "#1d1f22",
+   "bg": "#fbfaf6",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on bg",
+   "fg": "#565a60",
+   "bg": "#fbfaf6",
+   "kind": "text"
+  },
+  {
+   "name": "light text on raise",
+   "fg": "#1d1f22",
+   "bg": "#f3f1ea",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on raise",
+   "fg": "#565a60",
+   "bg": "#f3f1ea",
+   "kind": "text"
+  },
+  {
+   "name": "light link and accent text",
+   "fg": "#0070c0",
+   "bg": "#fbfaf6",
+   "kind": "text"
+  },
+  {
+   "name": "light polish series line",
+   "fg": "#0070c0",
+   "bg": "#fbfaf6",
+   "kind": "ui"
+  },
+  {
+   "name": "light grid series line",
+   "fg": "#6b6f76",
+   "bg": "#fbfaf6",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring",
+   "fg": "#0070c0",
+   "bg": "#fbfaf6",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text on bg",
+   "fg": "#e8e6e0",
+   "bg": "#16181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on bg",
+   "fg": "#a8acb2",
+   "bg": "#16181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on raise",
+   "fg": "#e8e6e0",
+   "bg": "#1e2125",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on raise",
+   "fg": "#a8acb2",
+   "bg": "#1e2125",
+   "kind": "text"
+  },
+  {
+   "name": "dark link and accent text",
+   "fg": "#5aaeea",
+   "bg": "#16181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark polish series line",
+   "fg": "#5aaeea",
+   "bg": "#16181b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark grid series line",
+   "fg": "#9ea3aa",
+   "bg": "#16181b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring",
+   "fg": "#5aaeea",
+   "bg": "#16181b",
+   "kind": "ui"
+  },
+  {
+   "name": "light primary button label",
+   "fg": "#ffffff",
+   "bg": "#0070c0",
+   "kind": "text"
+  },
+  {
+   "name": "dark primary button label",
+   "fg": "#0b1620",
+   "bg": "#5aaeea",
+   "kind": "text"
+  }
+ ]
+}
