@@ -1,5 +1,7 @@
 # Inexact acquisition on Hartmann6: random grid with one local polish
 
+[Open the interactive study](https://harsh23kashyap.github.io/inexact-acquisition-polish/)
+
 An independent study of Kim, Liu and Chen, "Bayesian Optimization with Inexact Acquisition: Is Random Grid Search Sufficient?", UAI 2025 (arXiv 2506.11831v1). Not affiliated with or endorsed by its authors. Built by Harsh Kashyap.
 
 ## Question

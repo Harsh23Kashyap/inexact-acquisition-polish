@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>Is a random grid enough to maximize the acquisition? A study of inexact acquisition in Bayesian optimization</title>
   <meta name="description" content="An independent study of a random-grid acquisition solver for Bayesian optimization, with one sealed extension on Hartmann6: a single L-BFGS-B polish from the best grid point.">
@@ -14,7 +13,7 @@
     <header class="sheet-head">
       <div class="lede">
         <p class="kicker">Bayesian optimization, inexact acquisition</p>
-        <h1>Is a random grid enough to maximize the acquisition function?</h1>
+        <h1>How much does one refinement help a random acquisition grid?</h1>
         <p class="paper-answer">The paper (Kim, Liu and Chen, UAI 2025) argues that a random grid that grows with the iteration count keeps the regret guarantees of exact maximization, and its synthetic tests show the grid matching gradient solvers on some problems and trailing them on others, Hartmann6 among them.</p>
         <h2 class="minor">Our extension: Hartmann6, 12 sealed seeds</h2>
         <p class="finding" data-claim="C1">On Hartmann6 over 12 seeds, one L-BFGS-B polish from the best random-grid point cut mean cumulative regret from 92.67 to 36.61.</p>
@@ -29,7 +28,7 @@
 
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
-      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <p>Couldn’t load the saved results. Check your connection and try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
 
