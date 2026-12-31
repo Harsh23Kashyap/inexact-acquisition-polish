@@ -6,10 +6,15 @@
   <meta name="color-scheme" content="light dark">
   <title>Is a random grid enough to maximize the acquisition? A study of inexact acquisition in Bayesian optimization</title>
   <meta name="description" content="An independent study of a random-grid acquisition solver for Bayesian optimization, with one sealed extension on Hartmann6: a single L-BFGS-B polish from the best grid point.">
+<style>
+@media (max-width: 500px) {
+  main code { word-break: break-all; }
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <header class="sheet-head">
       <div class="lede">
         <p class="kicker">Bayesian optimization, inexact acquisition</p>
@@ -76,12 +81,12 @@
       </details>
 
       <details>
-        <summary>What the application does</summary>
+        <summary>Inspect the saved searches and export a seed</summary>
         <p>The seed inspector reads the saved per-iteration regrets and acquisition gaps of the sealed cohort, draws both solvers for the chosen seed, and exports that seed's comparison with the data hash and claim ids. It runs no optimizer in the browser.</p>
       </details>
 
       <details>
-        <summary>Methods and limits</summary>
+        <summary>How the searches were run and what they cover</summary>
         <p>One problem, one budget (the released script's setting rather than the text's), one UCB schedule, scikit-learn Gaussian process defaults, and fewer seeds than the paper. The extension explains a gap the paper already shows on Hartmann6; it does not test the problems where the paper finds the grid sufficient.</p>
         <p data-claim="C11">Not run: the other problems, Nelder-Mead and CG, GP-TS, the n = 10d setting, 20 seeds, and L-BFGS-B on the cohort seeds.</p>
       </details>
