@@ -61,3 +61,12 @@ code { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
 .readout .pair-list { grid-template-columns: minmax(0, 1fr); gap: 0 1rem; }
 .readout dd { margin-bottom: 0.5rem; }
 #status { font-size: 0.9rem; margin: 1rem 0 0; }
+
+.phone-regret-key { display: none; }
+@media (max-width: 600px) {
+  .chart-slot { aspect-ratio: auto; }
+
+  .chart-slot svg text { font-size: 20px; }
+  .chart-slot .chart-inline-label { display: none; }
+  .phone-regret-key { display: block; font-size: 1rem; margin: .25rem 0; }
+}

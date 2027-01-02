@@ -42,14 +42,18 @@ function drawChart(slot: HTMLElement, run: SeedRun, yMax: number, cursor: number
   el("path", { d: path(cumulative(run.grid.regrets)), class: "s-grid" }, svg);
   el("path", { d: path(cumulative(run.grid_polish.regrets)), class: "s-polish" }, svg);
   const endG = cumulative(run.grid.regrets)[n - 1], endP = cumulative(run.grid_polish.regrets)[n - 1];
-  el("text", { x: W - R - 4, y: y(endG) - 6, "text-anchor": "end" }, svg).textContent = "grid";
-  el("text", { x: W - R - 4, y: y(endP) - 6, "text-anchor": "end" }, svg).textContent = "polish";
+  el("text", { x: W - R - 4, y: y(endG) - 6, class: "chart-inline-label", "text-anchor": "end" }, svg).textContent = "grid";
+  el("text", { x: W - R - 4, y: y(endP) - 6, class: "chart-inline-label", "text-anchor": "end" }, svg).textContent = "polish";
   const gapMax = Math.max(...run.grid.acq_gap, ...run.grid_polish.acq_gap, 1e-9);
-  el("text", { x: L - 6, y: stripY + 11, "text-anchor": "end" }, svg).textContent = "gap";
+  el("text", { x: L - 6, y: stripY + 11, class: "chart-inline-label", "text-anchor": "end" }, svg).textContent = "gap";
   const bw = (W - L - R) / n;
   run.grid.acq_gap.forEach((g, i) => el("rect", { x: L + i * bw, y: stripY + stripH - (g / gapMax) * stripH, width: Math.max(bw - 1, 1), height: (g / gapMax) * stripH, class: "g-grid" }, svg));
   run.grid_polish.acq_gap.forEach((g, i) => el("rect", { x: L + i * bw, y: stripY + 2 * stripH + 6 - (g / gapMax) * stripH, width: Math.max(bw - 1, 1), height: Math.max((g / gapMax) * stripH, 0.5), class: "g-polish" }, svg));
   if (cursor !== null) el("line", { x1: x(cursor - 1), x2: x(cursor - 1), y1: T, y2: stripY + 2 * stripH + 6, class: "cursor" }, svg);
+  const key = document.createElement("p");
+  key.className = "phone-regret-key";
+  key.textContent = "Grey: grid. Blue: grid plus polish. Bars below show the acquisition gap.";
+  slot.append(key);
 }
 
 function render(data: StudyData): void {
